@@ -1,0 +1,524 @@
+type: object
+x-stoplight:
+  id: 9xvbzfahavvjb
+title: Fixture+
+description: Metadata coming from Portal UI (Fixture+)
+$defs:
+  SleTypeTactical:
+    type: string
+    enum:
+      - Planned Fixture
+      - Planned Placeholder
+    title: SleTypeTactical
+    description: |-
+      Single Live Event Type.
+
+      Planned Placeholder if the confirmed event has no data attached.
+      Planned Fixture if the confirmed event has real data attached to it.
+    x-stoplight:
+      id: 2dtktjtssbtq0
+  EventType:
+    type: object
+    enum:
+      - Sports
+      - Entertainment
+      - News
+      - Other
+    title: EventType
+    x-stoplight:
+      id: ivlwjl2999c5r
+  EventSubType:
+    type: object
+    enum:
+      - Tennis
+      - Undefined
+      - AmericanFootball
+      - Athletics
+      - Baseball
+      - Basketball
+      - Boxing
+      - Cricket
+      - Fishing
+      - Football
+      - Golf
+      - IceHockey
+      - MotorSport
+      - Racing
+      - Rugby
+      - Equestrian
+      - WinterSports
+      - SnookerPool
+      - Wrestling
+      - Darts
+      - WaterSports
+      - Extreme
+      - Business
+      - Features
+      - Politics
+      - News
+      - WorldAffairs
+      - Showbiz
+      - Transport
+    title: EventSubType
+    x-stoplight:
+      id: j73pocukh5ca7
+  EventTier:
+    type: object
+    enum:
+      - BRONZE
+      - SILVER
+      - GOLD
+      - PLATINUM
+    title: EventTier
+    x-stoplight:
+      id: qgb72uoy0m6x5
+  DataProvider:
+    type: string
+    enum:
+      - Opta
+      - Smt
+      - Pa
+      - Sky
+    title: DataProvider
+    x-stoplight:
+      id: 60z6clvfuhsc6
+  SleStatus:
+    type: string
+    enum:
+      - Confirmed
+      - Cancelled
+    title: SleStatus
+    description: |-
+      Confirmed when published
+      Cancelled if Producer decides to cancel a Confirmed Sle
+    x-stoplight:
+      id: j1w9rhirb5kli
+  FixtureStatus:
+    type: object
+    enum:
+      - Played
+      - Cancelled
+      - Fixture
+      - Playing
+      - Postponed
+      - Suspended
+      - Walkover
+    title: FixtureStatus
+    x-stoplight:
+      id: jir646oq2g0vx
+  Territory:
+    type: object
+    enum:
+      - GB
+      - IT
+      - DE
+    title: Territory
+    x-stoplight:
+      id: kd5uv58rsqu7b
+required:
+  - fixtureId
+  - eventGroupId
+  - eventGroupName
+  - eventParentGroupId
+  - eventParentGroupName
+  - estimatedStart
+  - estimatedEnd
+  - sleType
+  - eventCategory
+  - eventType
+  - eventTypeId
+  - eventSubType
+  - eventSubTypeId
+  - eventTier
+  - eventRegion
+  - dataProvider
+  - sleStatus
+  - eventAttributes
+  - descriptions
+  - propositions
+  - eventNames
+  - visibilityStart
+  - playableStart
+  - playableEnd
+  - displayStart
+  - displayEnd
+properties:
+  fixtureId:
+    type: string
+    x-stoplight:
+      id: k0eps96u6e4gt
+    description: Unique ID of the sport fixture (match or event) unrespectful how many sleId Programs exist for it
+    example: 2ec46b2b-6737-4f43-8a91-26470a0529d5
+  sleGroupId:
+    type: string
+    description: 'Parent container for this single live event. All events under the same stream, encoder, court, session have the same sleGroupID. This ID is sky generated and not directly representing any of CourtID, StreamID, ServiceKey etc.'
+    x-stoplight:
+      id: 8uqbp3aaad51j
+    example: '1'
+  lastUpdated:
+    type: string
+    description: "last date/time when the event was updated\r\n\r\n"
+    format: date-time
+    examples:
+      - '2024-01-29T00:00:00Z'
+    x-stoplight:
+      id: wpg5hwao26fj4
+    example: '2024-01-29T00:00:00Z'
+  eventGroupId:
+    type: string
+    description: "Group id - Owned by external data provider\r\n\r\n"
+    examples:
+      - 2zkaohlpaytn14bg5uhqskzro
+    x-stoplight:
+      id: il5ns9014c6jp
+    example: 2zkaohlpaytn14bg5uhqskzro
+  eventGroupName:
+    type: string
+    description: "The name of the Competition. Taked from Data Provider by default. Editorialized Field\r\n\r\n"
+    examples:
+      - United Cup 2024
+    x-stoplight:
+      id: x6uk7fusvrtav
+    example: United Cup 2024
+  eventParentGroupId:
+    type: string
+    x-stoplight:
+      id: 5hh1hrzdyezr5
+    description: "Parent container for Group. In case of Tennis this represents the Tour Calendar, ATP or WTA, and would be year specific).\r\n\r\nThe hiearchy is: SleID -> sleGroupID -> eventGroupID -> eventParentGroupID\r\n\r\nin case fewer containers apply, the last biggest needed will be then replicated until the end of the hiearchy"
+  eventParentGroupName:
+    type: string
+    x-stoplight:
+      id: dyd2pt1nf4pbj
+    description: 'Parent container for Group. For Tennis this represents an istance of the Tour Calendar (ATP World Tour or WTA) in a specific year, while eventSubType represents the Tour (year agnostic) to which each Tour Calendar relates$0'
+  actualStart:
+    type: string
+    description: "Start time of the Tournament in case of Planned Placeholder\r\nStart time of the Match in case of Planned Fixture"
+    examples:
+      - '2024-01-29T00:00:00Z'
+    x-stoplight:
+      id: 4crxpqwcbksom
+    example: '2024-01-29T00:00:00Z'
+  actualEnd:
+    type: string
+    description: "End time of the Tournament in case of Planned Placeholder\r\nEnd time of the Match in case of Planned Fixture at the end of the match."
+    examples:
+      - '2024-01-29T00:00:00Z'
+    x-stoplight:
+      id: 198nyrf14gs65
+    example: '2024-01-29T00:00:00Z'
+  estimatedStart:
+    type: string
+    description: "Actual Start by default\r\nEditable field by Producer"
+    format: date-time
+    examples:
+      - '2023-06-25T14:45:00.000000Z'
+    x-stoplight:
+      id: eve49yk9grxao
+    example: '2024-01-29T00:00:00Z'
+  estimatedEnd:
+    type: string
+    description: "Actual Start of the next match by default\r\nEditable field by Producer"
+    format: date-time
+    examples:
+      - '2023-06-25T14:45:00.000000Z'
+    x-stoplight:
+      id: srcnee6g1563w
+    example: '2024-01-29T00:00:00Z'
+  sleType:
+    $ref: ./SleTypeTactical.yaml
+    description: "Single Live Event Type.\r\nPlanned Placeholder if the confirmed event has no data attached.\r\nPlanned Fixture if the confirmed event has real data attached to it."
+    x-stoplight:
+      id: z05e5h2bqip3m
+  eventCategory:
+    x-stoplight:
+      id: lmg7h54e1eam0
+    enum:
+      - Sports
+      - News
+      - Entertainment
+  eventType:
+    $ref: ../models/EventType.yaml
+    x-stoplight:
+      id: fqub1zdcme40u
+    description: "This value drives the eventAttributes object that is specific to the Type and SubType of the event\r\n\r\nE.g. for Type \"Sport\", SubType \"Motorsport\" eventAttributes will be different than Tennis"
+  eventTypeId:
+    type: string
+    x-stoplight:
+      id: fo9tvzo1tnxv4
+    description: Unique if for the type of sport (links with ID in sMDS interface)
+  eventSubType:
+    x-stoplight:
+      id: pcvaoe2hub6bm
+    description: "subtype of the sport (e.g. Campionato Serie A, FIA F1 World Championship)\r\n\r\nFor Tennis this represents a Tour (ATP World Tour or WTA). The year version of that tour (instance of) is the Tour Calendar represented in this message by eventParentGroupName$0"
+    type: string
+  eventSubTypeId:
+    type: string
+    x-stoplight:
+      id: gs7803a2aa7ge
+  eventTier:
+    $ref: ../models/EventTier.yaml
+    x-stoplight:
+      id: 7u7bf6sj8gnk2
+  eventRegion:
+    type: string
+    description: "The Region where the event is placed.Taked from Data Provider\r\n\r\n"
+    examples:
+      - Australia
+    x-stoplight:
+      id: maanpk8ovunz4
+    example: Australia
+  groupOfFixtures:
+    type: array
+    x-stoplight:
+      id: awk9v30pj5ter
+    items:
+      x-stoplight:
+        id: 5bqofn9y9vw5j
+      type: string
+  fixtureGroup:
+    type: string
+    x-stoplight:
+      id: m0az22h03z5oo
+    description: 'In a multicamera sport event, all the children fixtures representing individual camera events, share the same fixtureGroup representing the father (e.g. camera cars in a race)'
+  dataProvider:
+    $ref: ../models/DataProvider.json
+    x-stoplight:
+      id: 9vyf8s0mwncwh
+  sleStatus:
+    $ref: ./SleStatus.yaml
+    description: "Confirmed when published\r\nCancelled if Producer decides to cancel a Confirmed Sle\r\n\r\nif an event is Cancelled because not televised. All *End dates will be set to now() if an event is Cancelled because the Sport event has been cancelled, all dates remain the same"
+    x-stoplight:
+      id: lf0bg51nt07gd
+  eventAttributes:
+    type: object
+    description: "List of attributes based on Event Type and Event SubType\r\n\r\n"
+    x-stoplight:
+      id: 7et76k3pou7zt
+    required:
+      - eventDate
+    properties:
+      contestants:
+        type: array
+        x-stoplight:
+          id: fn49808fxmqzr
+        items:
+          x-stoplight:
+            id: 1ux6mkj2q66fi
+          type: object
+          required:
+            - id
+            - name
+            - type
+          properties:
+            id:
+              type: string
+              x-stoplight:
+                id: j3fkll2z43cae
+              example: da1i4xy1pkgjpg95yapxgcbkk
+            name:
+              type: string
+              x-stoplight:
+                id: 7d9s378pbi85m
+              example: Jessica Pegula
+            position:
+              type: string
+              x-stoplight:
+                id: h23qjtwpisnto
+              example: a
+            type:
+              x-stoplight:
+                id: 2cn0ei053c91d
+              enum:
+                - Team
+                - Person
+            country:
+              type: string
+              x-stoplight:
+                id: dtgb8ki4i721l
+      locationName:
+        type: string
+        x-stoplight:
+          id: 9bux69qlpwats
+      locationId:
+        type: string
+        x-stoplight:
+          id: honmljxji1coa
+      eventDate:
+        type: string
+        x-stoplight:
+          id: rd5r1af7qsvxv
+        description: Day of the event (referred to UTC)
+      matchType:
+        type: string
+        x-stoplight:
+          id: z7zrpep0v5546
+        description: 'Single, Double, Mixed'
+      gender:
+        type: string
+        x-stoplight:
+          id: x4d74tcp1lo00
+        description: 'woman, man'
+      matchStatus:
+        x-stoplight:
+          id: o0zb8gf4u587d
+        description: 'tennis specific (bye, walkover, fixture, playing, played, postponed, suspended, cancelled)'
+        type: string
+        example: Cancelled
+      roundTitle:
+        type: string
+        x-stoplight:
+          id: nv5zz64nhtdi5
+        description: 'Round title e.g. 1/32 final, final etc.'
+      tournamentType:
+        type: string
+        description: "Type of tournament (e.g WTA 250)\r\n\r\n"
+        x-stoplight:
+          id: hnzpfvihjqxkq
+      bonusStreamType:
+        x-stoplight:
+          id: s6e97sjf4gx1l
+        type: string
+        description: 'The type of multicamera feed in the fixture (e.g. “onboardCamera", "timings", "battlecam") If this field exists, than that fixture is a bonus stream of type valueOf(bonusStreamType). If the attribute doesn''t exist, than that fixture is a standard fixture'
+      bonusStreamOrder:
+        type: integer
+        x-stoplight:
+          id: gasdp0cz2dcpj
+        description: "The field expresses a suggestion for ordering, that is: the tile for a fixture with a lower order number should be placed in the catalogue before a fixture with a higher number\r\nThe field is not mandatory. In case the Sport Producer don’t express any ordering number, the field won’t be present and the ordering left to the end platform\r\nFixtures might arrive in random order to ECP and SLE Publisher. It’s not guaranteed that a fixture with order 2 will arrive after the one with order 1\r\nDue to the editorial choice of order numbers by the Sport Producer and due to editorial decisions to produce/not produce a bonus stream: a. there might be missing number in the sequence. For example the sequence 1, 2, 4, 9, 20, 100 represents 6 ordered fixtures, not 100 fixtures with 94 holes b. during a manual reshuffle (e.g. the producer wants to swap 1 and 4) there may temporarily be two different fixtures with the same ordering number (e.g. the “4” that former was “1” and the original “4” remained “4”) followed by another update (“4” that become “1”)"
+  descriptions:
+    type: array
+    description: "List of event descriptions\r\n\r\n"
+    x-stoplight:
+      id: x3mu1wudvzynn
+    items:
+      type: object
+      x-stoplight:
+        id: ay87qammcv9rp
+      required:
+        - tag
+        - description
+      properties:
+        tag:
+          type: string
+          examples:
+            - Simple Description
+          x-stoplight:
+            id: qjruty71hmhn6
+          example: tvapp_en; tvapp_it; tvapp_de; mobile_en; mobile_it; mobile_de
+        description:
+          type: string
+          examples:
+            - Us Open men's match 1
+          x-stoplight:
+            id: vymqkezotxmuv
+          example: Us Open men's match 1
+  propositions:
+    type: array
+    x-stoplight:
+      id: pygzoubvux2mk
+    items:
+      type: object
+      x-stoplight:
+        id: id79pj3hs3u6q
+      required:
+        - territory
+        - platform
+      properties:
+        territory:
+          $ref: ../models/Territory.yaml
+          x-stoplight:
+            id: hlo8gvyoyojlv
+        platform:
+          $ref: ./Platform.yaml
+          description: "List of proposition strings (e.g. \"PPTV\", \"Q\", \"Glass\", \"Mobile\", \"Wholesale\"). TO BE DEFINED\r\n\r\n"
+          x-stoplight:
+            id: hkkx3o5w4dpbr
+        rights:
+          $ref: ../models/Rights.yaml
+          x-stoplight:
+            id: pihljl9bnrxac
+  eventNames:
+    type: array
+    x-stoplight:
+      id: ewoyxt3fj50vc
+    description: List of editorialized event names. Tags to be defined
+    items:
+      type: object
+      x-stoplight:
+        id: dsuxx5n318fkq
+      required:
+        - tag
+        - title
+      properties:
+        tag:
+          type: string
+          x-stoplight:
+            id: a5h5f3pz9emoo
+          example: tvapp_en; tvapp_it; tvapp_de; mobile_en; mobile_it; mobile_de
+        title:
+          type: string
+          description: Event Name tag title
+          examples:
+            - Player 1 vs Player 2
+          x-stoplight:
+            id: dirs16lusg8p2
+  visibilityStart:
+    type: string
+    x-stoplight:
+      id: 6r8z4kagm0t9m
+    description: The date from when the event will be discoverable to customers in the apps. This date is sport specific and for Tennis is statically set to -24 hrs from the estimatedStart of the match
+    example: '2024-01-29T00:00:00Z'
+  playableStart:
+    type: string
+    description: "null or not safe until MD. It will be set according to estimatedStart with static offeset to be defined. Pending requirements definition\r\n\r\n"
+    examples:
+      - '2024-01-29T00:00:00Z'
+    x-stoplight:
+      id: 1m2sx2ky3e05f
+    example: '2024-01-29T00:00:00Z'
+  playableEnd:
+    type: string
+    description: "null or not safe until MD. It will be set according to estimatedStart with static offeset to be defined. Pending requirements definition\r\n\r\n"
+    examples:
+      - '2024-01-29T00:00:00Z'
+    x-stoplight:
+      id: 3b7zcf07wo6s1
+    example: '2024-01-29T00:00:00Z'
+  displayStart:
+    type: string
+    description: "null or not safe until MD. It will be set according to estimatedStart with static offeset to be defined. Pending requirements definition\r\n\r\n"
+    examples:
+      - '2024-01-29T00:00:00Z'
+    x-stoplight:
+      id: miq7nr1tiuflj
+    example: '2024-01-29T00:00:00Z'
+  displayEnd:
+    type: string
+    description: "null or not safe until MD. It will be set according to estimatedStart with static offeset to be defined. Pending requirements definition\r\n\r\n"
+    examples:
+      - '2024-01-29T00:00:00Z'
+    x-stoplight:
+      id: wtmu01gtfcu6e
+    example: '2024-01-29T00:00:00Z'
+  relatedProgrammes:
+    type: array
+    x-stoplight:
+      id: xhtev4k2nrr5a
+    items:
+      $ref: ../models/relatedProgrammes.yaml
+      x-stoplight:
+        id: hx23kyonhqdj5
+  extDataProvider:
+    type: string
+    x-stoplight:
+      id: h0474djwvboa5
+    description: "the name of the external data provider. Ex. Opta\r\n\r\n"
+  extEventGroupId:
+    type: string
+    x-stoplight:
+      id: 5t3bz1b4omums
+    description: "id of the external competition linked to the fixtureId. Note: It is a common string and not a GUID\r\n\r\n"
+  extEventId:
+    type: string
+    x-stoplight:
+      id: o149jz6mpttoa
+    description: "id of the external event linked to the fixtureId. Note: It is a common string and not a GUID\r\n\r\n"

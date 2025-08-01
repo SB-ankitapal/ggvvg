@@ -1,0 +1,8 @@
+title: SleType
+x-stoplight:
+  id: 4kydk2uin1y7v
+type: object
+enum:
+  - Fixture
+  - Placeholder
+x-internal: false

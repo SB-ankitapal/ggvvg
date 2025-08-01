@@ -1,0 +1,10 @@
+{
+  "title": "DataProvider",
+  "x-stoplight": {
+    "id": "lrm85ks01l1x1"
+  },
+  "enum": [
+    "Sky"
+  ],
+  "x-internal": false
+}

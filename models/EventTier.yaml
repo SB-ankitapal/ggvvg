@@ -1,0 +1,9 @@
+title: EventTier
+x-stoplight:
+  id: 83rothyh989p1
+type: object
+enum:
+  - Bronze
+  - Gold
+  - Platinum
+x-internal: false

@@ -1,0 +1,35 @@
+title: relatedProgrammes
+x-stoplight:
+  id: o4zli48rqt45p
+type: object
+properties:
+  epgChannelId:
+    type: string
+    x-stoplight:
+      id: upi00nabr9ris
+  epgDuration:
+    type: string
+    x-stoplight:
+      id: acxptbdopa0st
+  epgEventId:
+    type: string
+    x-stoplight:
+      id: lqpo28xsivp87
+  epgTitle:
+    type: string
+    x-stoplight:
+      id: 3waacs09eec8w
+  programmeUuid:
+    type: string
+    x-stoplight:
+      id: bypp68xvt5uyy
+  territory:
+    type: string
+    x-stoplight:
+      id: v9qolxwv418hr
+  programmeType:
+    type: string
+    x-stoplight:
+      id: r4az7933kp8tz
+    description: "if episodeNumber is not available in QXVP linear scheduling entityType=\"SportingEvent\" else entityType=\"Episode\"\r\n\r\n"
+x-internal: false

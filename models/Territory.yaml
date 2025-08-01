@@ -1,0 +1,12 @@
+title: Territory
+x-stoplight:
+  id: e3x4uusna77cw
+type: string
+enum:
+  - GB
+  - IT
+  - DE
+  - IE
+  - AT
+  - CH
+x-internal: false

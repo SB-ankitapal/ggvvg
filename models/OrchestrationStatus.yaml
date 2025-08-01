@@ -1,0 +1,15 @@
+title: OrchestrationStatus
+x-stoplight:
+  id: ytc5f3dp9zaip
+type: string
+enum:
+  - Cancelled
+  - AwaitingApproval
+  - Confirmed
+  - Declined
+  - Failed
+  - Ready
+  - Live
+  - Completed
+  - CancellationInProgress
+x-internal: false

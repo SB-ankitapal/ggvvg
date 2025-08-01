@@ -1,0 +1,21 @@
+title: EventType
+x-stoplight:
+  id: l7z5gx2offckr
+type: object
+enum:
+  - Tennis
+  - Motorsport
+  - Soccer
+  - Golf
+  - Cricket
+  - Rugby League
+  - Rugby Union
+  - Fishing
+  - Netball
+  - Basketball
+  - American Football
+  - Boxing
+  - Darts
+  - Pool
+  - More Sports
+x-internal: false

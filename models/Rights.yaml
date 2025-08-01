@@ -1,0 +1,25 @@
+title: Rights
+x-stoplight:
+  id: xy9cy1cb62di3
+type: object
+description: Rights block for CHILE 2.0
+properties:
+  isRestartable:
+    type: boolean
+    x-stoplight:
+      id: s8kyc21qp4vq5
+  isReplayable:
+    type: boolean
+    x-stoplight:
+      id: 14twe2q7aww0y
+  replayRetentionMins:
+    type: integer
+    x-stoplight:
+      id: niqrrox7li3ql
+    example: 0
+    description: 0 or absent if isReplayable=false
+  advInsertion:
+    type: boolean
+    x-stoplight:
+      id: 5k0od8sc2b7c4
+x-internal: false
